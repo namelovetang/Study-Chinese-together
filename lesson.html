@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <p style="margin-top:20px;color:#666;">
+เว็บไซต์นี้จัดทำขึ้นเพื่อสนับสนุนการเรียนภาษาจีนฟรี  
+ไม่มีการบังคับซื้อคอร์สใด ๆ ทั้งสิ้น
+</p>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทเรียนทั้งหมด</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#E5D6FF,#D6F0FF);
+  text-align: center;
+  padding: 40px;
+}
+
+.progress-container {
+  width: 80%;
+  margin: 10px auto 30px;
+  height: 22px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#FFB6D9,#FFD6A5);
+  transition: 0.5s;
+}
+
+.lesson {
+  background: white;
+  padding: 20px;
+  margin: 15px auto;
+  width: 80%;
+  border-radius: 20px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+
+.cute-btn {
+  background: #FFB6D9;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cute-btn:hover {
+  transform: scale(1.08);
+}
+
+.locked {
+  opacity: 0.5;
+}
+
+.lock-text {
+  color: #999;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<h1>📚 บทเรียนทั้งหมด</h1>
+<h3>คอร์สเรียนจีนไปด้วยกัน</h3>
+<h5>ก็แค่จีน by ครูพี่เหม่ยถิง - mei ting</h5>
+<h2>ความคืบหน้า: <span id="progress-text">0%</span></h2>
+
+<div class="progress-container">
+  <div id="progress-bar"></div>
+</div>
+
+<div class="lesson" data-index="0">
+  <h3>บทที่ 1 สวัสดี! ดีใจที่รู้จักเธอ</h3>
+  <a href="lesson1.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+</div>
+
+<div class="lesson" data-index="1">
+  <h3>บทที่ 2 คุณมาจากประเทศไหน?</h3>
+  <a href="lesson2.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+
+<div class="lesson" data-index="2">
+  <h3>บทที่ 3 ครอบครัวคุณมีกี่คน?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="3">
+  <h3>บทที่ 4 คุณพูดภาษาจีนได้ไหม?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="4">
+  <h3>บทที่ 5 วันนี้วันอะไร?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="5">
+  <h3>บทที่ 6 คุณชอบกินอะไร?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="6">
+  <h3>บทที่ 7 ราคาเท่าไหร่?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="7">
+  <h3>บทที่ 8 ตอนนี้กี่โมงแล้ว?</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="8">
+  <h3>บทที่ 9 ฉันรักโรงเรียนของฉัน</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="9">
+  <h3>บทที่ 10 ชีวิตประจำวันของฉัน</h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<div class="lesson" data-index="10">
+  <h3>บทที่ 11 ฉันเขียนอักษรจีนได้! </h3>
+  <a href="lesson3.html">
+    <button class="cute-btn">เข้าเรียน 💖</button>
+  </a>
+  <p class="lock-text"></p>
+</div>
+<script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบปิดคอร์ส</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#E5D6FF,#D6F0FF);
+  text-align:center;
+}
+
+.container{
+  padding:80px 20px;
+}
+
+.card{
+  background:white;
+  max-width:850px;
+  margin:auto;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+  margin-bottom:40px;
+}
+
+.start-btn{
+  margin-top:30px;
+  padding:15px 40px;
+  border-radius:40px;
+  border:3px solid #FF9ECF;
+  background:white;
+  color:#FF4FA3;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.start-btn:hover{
+  background:linear-gradient(90deg,#FFB6D9,#FFD6A5);
+  color:white;
+  transform:scale(1.08);
+}
+
+.donate-btn{
+  margin-top:25px;
+  padding:15px 40px;
+  border-radius:40px;
+  border:3px solid #A8E6CF;
+  background:white;
+  color:#00A878;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.donate-btn:hover{
+  background:linear-gradient(90deg,#A8E6CF,#D6F0FF);
+  color:white;
+  transform:scale(1.08);
+}
+
+.note{
+  margin-top:20px;
+  font-size:14px;
+  color:#777;
+}
+
+.support-text{
+  margin-top:15px;
+  line-height:1.7;
+  color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ส่วนสอบ -->
+  <div class="card">
+    <h1>🎓 แบบทดสอบปิดคอร์ส</h1>
+
+    <p>แบบทดสอบมีทั้งหมด 55 ข้อ</p>
+    <p>ต้องได้คะแนนอย่างน้อย 80% เพื่อรับใบประกาศฟรี</p>
+
+    <a href="https://forms.gle/aDixbsqwYujC9i8K9"
+       target="_blank"
+       class="start-btn">
+       🚀 เริ่มทำแบบทดสอบ
+    </a>
+
+    <div class="note">
+      กรุณากรอกชื่อ-นามสกุลให้ถูกต้องเพื่อใช้ในใบประกาศ
+    </div>
+  </div>
+
+
+  <!-- ส่วนโดเนท -->
+  <div class="card">
+    <h2>💖 สนับสนุนโปรเจกต์นี้</h2>
+
+    <div class="support-text">
+      ตั้งใจทำเพื่อให้ทุกคนได้เรียนโดยไม่มีค่าใช้จ่าย <br>
+      ใครอยากเรียน สามารถเข้าเรียนได้ฟรีเหมือนเดิมเลย ✨ <br><br>
+
+      แต่ถ้าใครอยากสนับสนุนโปรเจกต์นี้ <br>
+      สามารถร่วมโดเนทได้ตามกำลัง <br><br>
+
+      💖 ผู้ที่โดเนททุกยอด <br>
+      จะได้รับการประกาศชื่อผ่านเพจ <br>
+      ในฐานะ “ผู้สนับสนุนหลักของโปรเจกต์นี้” <br><br>
+
+      ไม่มีขั้นต่ำ จะ 10 บาท 20 บาท หรือเท่าไหร่ก็มีความหมายหมดเลย <br><br>
+
+      ขอบคุณทุกแรงสนับสนุนที่ช่วยให้คอร์สดำเนินต่อไปได้จริง ๆ 🙏✨
+    </div>
+
+    <a href="https://forms.gle/dHQwU6X1WZM4Crh67"
+       target="_blank"
+       class="donate-btn">
+       💚 ร่วมสนับสนุนโปรเจกต์
+    </a>
+  </div>
+  <script>
+let completed = JSON.parse(localStorage.getItem("completedLessons")) || [];
+
+if(completed.length < 11){
+  alert("กรุณาเรียนให้ครบ 11 บทก่อนเข้าสอบ");
+  window.location.href = "lesson1.html";
+}
+</script>
+
+</div>
+
+</body>
+</html>

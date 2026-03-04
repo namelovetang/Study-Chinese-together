@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทที่ 10 | คอร์สเรียนจีนไปด้วยกัน</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#E5D6FF,#D6F0FF);
+  text-align: center;
+}
+
+.container {
+  padding: 80px 20px;
+}
+
+.card {
+  background: white;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.doc-box {
+  margin-top: 20px;
+  padding: 20px;
+  background: #FFF0F8;
+  border-radius: 20px;
+}
+
+.doc-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: 3px solid #B6E2FF;
+  background: white;
+  color: #3A8DFF;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.doc-btn:hover {
+  background: linear-gradient(90deg,#B6E2FF,#E5D6FF);
+  color: white;
+  transform: scale(1.08);
+}
+
+.cute-btn {
+  margin-top: 30px;
+  padding: 14px 35px;
+  border-radius: 40px;
+  border: 3px solid #FF9ECF;
+  background: #eee;
+  color: #999;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: not-allowed;
+  transition: 0.3s;
+}
+
+.cute-btn.active {
+  background: white;
+  color: #FF4FA3;
+  cursor: pointer;
+}
+
+.cute-btn.active:hover {
+  background: linear-gradient(90deg,#FFB6D9,#FFD6A5);
+  color: white;
+  transform: scale(1.08);
+}
+
+.next-btn {
+  display: none;
+  margin-top: 20px;
+  padding: 14px 35px;
+  border-radius: 40px;
+  border: 3px solid #A8E6CF;
+  background: white;
+  color: #00A878;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.next-btn:hover {
+  background: linear-gradient(90deg,#A8E6CF,#D6F0FF);
+  color: white;
+  transform: scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>📖 บทที่ 10</h1>
+
+  <div class="card">
+    <h2>🎥 วิดีโอการสอน</h2>
+    <div id="player"></div>
+
+    <h2 style="margin-top:40px;">📄 เอกสารประกอบการเรียน</h2>
+    <div class="doc-box">
+      <a href="https://drive.google.com/file/d/1T8yd9LfnCUh7L61Bna2J5p_UP8z3l5cY/view?usp=drive_link"
+         target="_blank"
+         class="doc-btn"
+         onclick="docDone=true; checkUnlock();">
+         📥 ดาวน์โหลดเอกสารบทที่ 10 (PDF)
+      </a>
+    </div>
+  </div>
+
+  <button id="finishBtn" class="cute-btn" disabled>
+    🔒 ต้องดูคลิป + ดาวน์โหลดเอกสารก่อน
+  </button>
+
+  <button id="nextBtn" class="next-btn" onclick="goNextLesson()">
+    ➜ ไปบทที่ 11
+  </button>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+let duration = 0;
+let maxWatched = 0;
+let videoDone = false;
+let docDone = false;
+
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('player',{
+    height: '400',
+    width: '100%',
+    videoId: 'ABKdjxSgAtQ',
+    playerVars: {
+      controls: 1,
+      disablekb: 1,
+      modestbranding: 1
+    },
+    events:{
+      'onReady': onPlayerReady,
+      'onStateChange': onStateChange
+    }
+  });
+}
+
+function onPlayerReady(){
+  duration = player.getDuration();
+  setInterval(trackProgress, 1000);
+}
+
+function trackProgress(){
+  if(player && player.getCurrentTime){
+    let current = player.getCurrentTime();
+    let rate = player.getPlaybackRate();
+
+    if(rate !== 1){
+      player.setPlaybackRate(1);
+    }
+
+    if(current > maxWatched + 2){
+      player.seekTo(maxWatched);
+    }
+
+    if(current > maxWatched){
+      maxWatched = current;
+    }
+
+    if((maxWatched / duration) >= 0.95){
+      videoDone = true;
+      checkUnlock();
+    }
+  }
+}
+
+function onStateChange(event){
+  if(event.data === YT.PlayerState.PAUSED && !videoDone){
+    player.playVideo();
+  }
+}
+
+function checkUnlock(){
+  if(videoDone && docDone){
+    const btn = document.getElementById("finishBtn");
+    btn.disabled = false;
+    btn.innerText = "เรียนจบบทนี้ 🎉";
+    btn.classList.add("active");
+    btn.onclick = function(){
+      finishLesson(9); // index ของบท 10 = 9
+    };
+  }
+}
+
+function finishLesson(index){
+  let completed = JSON.parse(localStorage.getItem("completedLessons")) || [];
+  if(!completed.includes(index)){
+    completed.push(index);
+    localStorage.setItem("completedLessons", JSON.stringify(completed));
+  }
+
+  document.getElementById("finishBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function goNextLesson(){
+  window.location.href = "lesson11.html";
+}
+</script>
+
+</body>
+</html>

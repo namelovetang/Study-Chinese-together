@@ -1,0 +1,118 @@
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#E5D6FF,#D6F0FF);
+  text-align:center;
+}
+
+.container{
+  padding:80px 20px;
+}
+
+.card{
+  background:white;
+  max-width:850px;
+  margin:auto;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+  margin-bottom:40px;
+}
+
+.doc-box{
+  margin-top:20px;
+  padding:20px;
+  background:#FFF0F8;
+  border-radius:20px;
+}
+
+.doc-btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:12px 30px;
+  border-radius:30px;
+  border:3px solid #B6E2FF;
+  background:white;
+  color:#3A8DFF;
+  font-weight:bold;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.doc-btn:hover{
+  background:linear-gradient(90deg,#B6E2FF,#E5D6FF);
+  color:white;
+  transform:scale(1.08);
+}
+
+.start-btn, .donate-btn, .exam-btn{
+  margin-top:25px;
+  padding:15px 40px;
+  border-radius:40px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.start-btn{
+  border:3px solid #FF9ECF;
+  background:white;
+  color:#FF4FA3;
+}
+
+.start-btn:hover{
+  background:linear-gradient(90deg,#FFB6D9,#FFD6A5);
+  color:white;
+  transform:scale(1.08);
+}
+
+.donate-btn{
+  border:3px solid #A8E6CF;
+  background:white;
+  color:#00A878;
+}
+
+.donate-btn:hover{
+  background:linear-gradient(90deg,#A8E6CF,#D6F0FF);
+  color:white;
+  transform:scale(1.08);
+}
+
+.note{
+  margin-top:20px;
+  font-size:14px;
+  color:#777;
+}
+
+.support-text{
+  margin-top:15px;
+  line-height:1.7;
+  color:#555;
+}
+
+.cute-btn{
+  margin-top:30px;
+  padding:14px 35px;
+  border-radius:40px;
+  border:3px solid #FF9ECF;
+  background:#eee;
+  color:#999;
+  font-size:16px;
+  font-weight:bold;
+  cursor:not-allowed;
+  transition:0.3s;
+}
+
+.cute-btn.active{
+  background:white;
+  color:#FF4FA3;
+  cursor:pointer;
+}
+
+.cute-btn.active:hover{
+  background:linear-gradient(90deg,#FFB6D9,#FFD6A5);
+  color:white;
+  transform:scale(1.08);
+}
